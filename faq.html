@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Frequently asked questions about Raoute, the AI travel planner.">
+    <title>Raoute — FAQ</title>
+    <link rel="icon" href="img/raoute-ai.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="privacy.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+</head>
+<body class="light-theme priv-body">
+    <!--Top navbar (same component as the other pages)-->
+    <nav class="topnav">
+        <a href="index.html" class="topnav-logo">Raoute<span>.</span></a>
+        <div class="topnav-links">
+            <a href="index.html?tab=destinations">Destinations</a>
+            <a href="index.html?tab=occasions">Occasions</a>
+            <a href="foodtour.html">Food Tour</a>
+            <a href="account.html#trips">My Trips</a>
+            <a href="#" data-soon>My Bookings</a>
+        </div>
+        <div class="topnav-actions">
+            <a href="planning.html" class="new-itinerary-btn"><i class="fa-solid fa-plus"></i>New Itinerary</a>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="faq.html" class="dropdown-item"><i class="fa-solid fa-clipboard-question"></i><span>FAQ</span></a>
+                    <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                    <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="priv-main" data-no-i18n>
+        <header class="priv-hero">
+            <h1>Frequently asked questions</h1>
+            <p>Answers to common questions about planning trips with Raoute.</p>
+            <p class="priv-date">Last updated: 28 November 2026</p>
+        </header>
+
+        <section>
+            <h2>About Raoute</h2>
+            <div class="faq-group">
+                <details class="faq-q" id="what-is-raoute">
+                    <summary>What is Raoute?</summary>
+                    <p>Raoute is an AI travel companion that turns a normal conversation into an hour-by-hour, day-by-day itinerary. It also includes a Vietnam food tour planner. Raoute is a product by RaTech, founded by Kara.</p>
+                </details>
+                <details class="faq-q" id="how-it-works">
+                    <summary>How does Raoute work?</summary>
+                    <p>Open <a href="planning.html">New Itinerary</a> and tell Raoute where you want to go, where you are travelling from, who is coming, when, and what you are after. It may also ask about the purpose of the trip, your energy, arrival time, food and budget.</p>
+                    <p>Once all five checklist items are filled in, press <strong>Generate my trip</strong> to get flights, a hotel and a daily timeline with sights, meals and rest times.</p>
+                </details>
+                <details class="faq-q" id="destinations">
+                    <summary>Where can Raoute help me travel?</summary>
+                    <p>Raoute works best for destinations in the USA and Vietnam. The food tour planner covers Vietnam only.</p>
+                </details>
+            </div>
+        </section>
+
+        <section>
+            <h2>Price and account</h2>
+            <div class="faq-group">
+                <details class="faq-q" id="is-it-free">
+                    <summary>Is Raoute free?</summary>
+                    <p>Yes. Raoute is free to use with an account, with a daily limit on how many itineraries you can build. Raoute does not take payments. The cost of your trip depends on what you book with partners and providers.</p>
+                </details>
+                <details class="faq-q" id="need-account">
+                    <summary>Do I need an account?</summary>
+                    <p>You can chat without one. You need to sign in, with email or Google, to generate a trip, save it or send feedback.</p>
+                </details>
+                <details class="faq-q" id="daily-limit">
+                    <summary>How many itineraries can I create per day?</summary>
+                    <p>Each account can build up to 5 itineraries per day. Only successful builds count. The limit resets at midnight, and the number you have left is shown next to <strong>Generate my trip</strong>.</p>
+                </details>
+                <details class="faq-q" id="saved-trips">
+                    <summary>Can I save my trips?</summary>
+                    <p>Yes. When you are signed in, press <strong>Save trip</strong> on your itinerary. An account can keep up to 3 saved trips, listed under <a href="account.html#trips">My Trips</a>, where you can also delete them.</p>
+                </details>
+            </div>
+        </section>
+
+        <section>
+            <h2>Planning and booking</h2>
+            <div class="faq-group">
+                <details class="faq-q" id="edit-itinerary">
+                    <summary>Can I change my itinerary after it is built?</summary>
+                    <p>Yes. You can change or delete places, add experiences, switch hotels (filtering by budget, stars and amenities) and look at other airlines and routes for your flights.</p>
+                </details>
+                <details class="faq-q" id="booking">
+                    <summary>Does Raoute book flights and hotels for me?</summary>
+                    <p>No. Raoute does not sell tickets, rooms or tours. Booking links take you to partner or official websites, and your booking is a contract with that provider.</p>
+                </details>
+                <details class="faq-q" id="accuracy">
+                    <summary>Are prices and opening hours accurate?</summary>
+                    <p>They are estimates produced with the help of AI and public sources, so they can be incomplete, out of date or wrong. Please check prices, availability, opening times, and visa, entry or health requirements before you book or travel.</p>
+                </details>
+                <details class="faq-q" id="problems">
+                    <summary>What if something goes wrong with a booking or during my trip?</summary>
+                    <p>For payments, tickets, refunds or cancellations, contact the provider you booked with. For problems with your itinerary, write to us through the <a href="contact.html">Contact page</a>.</p>
+                </details>
+            </div>
+        </section>
+
+        <section>
+            <h2>Vietnam Food Tour</h2>
+            <div class="faq-group">
+                <details class="faq-q" id="food-tour">
+                    <summary>How does the Vietnam Food Tour work?</summary>
+                    <p>Open <a href="foodtour.html">Food Tour</a>, pick a city (Ho Chi Minh City, Hanoi, Da Nang, Da Lat, Hai Phong or Vung Tau) and the number of days. You get a morning-to-midnight plan of famous eateries with a map.</p>
+                </details>
+                <details class="faq-q" id="food-edit">
+                    <summary>Can I rearrange the food plan?</summary>
+                    <p>Yes. Drag and drop stops on a computer, or use the Move and Add buttons on a phone.</p>
+                </details>
+            </div>
+        </section>
+
+        <section>
+            <h2>Settings and privacy</h2>
+            <div class="faq-group">
+                <details class="faq-q" id="preferences">
+                    <summary>Can I change the language, currency or temperature unit?</summary>
+                    <p>Yes. Use the account menu or <a href="usersettings.html">Settings</a>. Raoute offers English, Vietnamese and Spanish; US dollars, Vietnamese dong and euros; Celsius or Fahrenheit; and light or dark mode.</p>
+                </details>
+                <details class="faq-q" id="my-data">
+                    <summary>How is my data used?</summary>
+                    <p>Your data is used to run and personalise Raoute, and chat content is sent to a third-party AI provider to generate replies. We do not sell your personal data. The <a href="privacy.html">Privacy policy</a> has the details.</p>
+                </details>
+                <details class="faq-q" id="delete-account">
+                    <summary>How do I delete my account?</summary>
+                    <p>Go to <a href="account.html#account">Account</a> and choose <strong>Delete everything</strong>. This permanently removes your profile, preferences and saved trips and cannot be undone.</p>
+                </details>
+                <details class="faq-q" id="contact">
+                    <summary>How can I contact Raoute?</summary>
+                    <p>Use the <a href="contact.html">Contact page</a>, ask the assistant in <a href="contact.html?chat=1">Chat with us</a>, or email <a href="mailto:kara01062009@gmail.com">kara01062009@gmail.com</a>.</p>
+                </details>
+            </div>
+            <a class="priv-back" href="usersettings.html"><i class="fa-solid fa-arrow-left"></i>Back to settings</a>
+        </section>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script>
+    //Links such as faq.html#daily-limit open that question
+    (function () {
+        function openFromHash() { var el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); } }
+        window.addEventListener("hashchange", openFromHash); openFromHash();
+    })();
+    </script>
+</body>
+</html>

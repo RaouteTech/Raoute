@@ -1,0 +1,11 @@
+{
+  "name": "raoute",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Raoute, an AI travel companion.",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "vercel dev"
+  },
+  "engines": { "node": ">=20" }
+}

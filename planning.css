@@ -1,0 +1,411 @@
+/* Planning page — extends the tokens already defined in style.css */
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+.planner {
+    display: flex;
+    height: 100vh;
+    background: var(--primary-color);
+}
+
+/* ============ Chat panel ============ */
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    width: 42%;
+    min-width: 380px;
+    max-width: 620px;
+    height: 100vh;
+    border-right: 1px solid var(--secondary-color);
+    overflow: hidden;
+}
+.chat-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    flex-shrink: 0;
+}
+.chat-panel-header .brand {
+    font-family: var(--brand-font);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+}
+.chat-panel-header .brand i {
+    font-size: 0.95rem;
+    color: var(--subheading-color);
+}
+.chat-panel-header #theme-toggle-btn {
+    cursor: pointer;
+    color: var(--subheading-color);
+    font-size: 1.1rem;
+}
+.chat-panel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.chat-panel .chats-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 8px 24px 20px;
+    scrollbar-color: var(--scrollbar-color) transparent;
+    scrollbar-width: thin;
+}
+.chat-panel .chats-container::-webkit-scrollbar { width: 6px; }
+.chat-panel .chats-container::-webkit-scrollbar-track { background: transparent; }
+.chat-panel .chats-container::-webkit-scrollbar-thumb {
+    background: var(--secondary-hover-color);
+    border-radius: 10px;
+}
+.chats-container .message {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+}
+.chats-container .bot-message .avatar {
+    height: 34px;
+    width: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    color: #fff;
+    background: linear-gradient(135deg, #1d7efd, #8f6fff);
+}
+.chats-container .bot-message.loading .avatar i {
+    animation: rotate 1.4s linear infinite;
+}
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+.chats-container .message .message-text {
+    padding: 3px 2px;
+    line-height: 1.68;
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+.chats-container .message .message-text strong { color: var(--text-color); }
+.chats-container .bot-message .message-text {
+    padding-top: 6px;
+    max-width: 92%;
+}
+.chats-container .user-message {
+    flex-direction: column;
+    align-items: flex-end;
+}
+.chats-container .user-message .message-text {
+    padding: 12px 16px;
+    max-width: 85%;
+    line-height: 1.5;
+    border-radius: 13px 13px 3px 13px;
+    background: var(--secondary-color);
+}
+
+/* Quick-reply chips the assistant can offer under its message */
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0 45px;
+}
+.chip {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    background: var(--secondary-color);
+    border: 1px solid var(--secondary-hover-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.chip:hover { background: var(--secondary-hover-color); }
+
+.chat-panel .prompt-container {
+    flex-shrink: 0;
+    padding: 10px 24px 18px;
+}
+.chat-panel .prompt-wrapper,
+.chat-panel .prompt-form,
+.chat-panel .prompt-actions {
+    display: flex;
+    gap: 10px;
+    height: 52px;
+    align-items: center;
+}
+.chat-panel .prompt-form {
+    width: 100%;
+    height: 100%;
+    border-radius: 130px;
+    background: var(--secondary-color);
+}
+.chat-panel .prompt-input {
+    height: 100%;
+    width: 100%;
+    background: none;
+    outline: none;
+    border: none;
+    font-size: 0.95rem;
+    padding-left: 22px;
+    color: var(--text-color);
+}
+.chat-panel .prompt-input::placeholder { color: var(--placeholder-color); }
+.chat-panel .prompt-actions { gap: 4px; margin-right: 6px; }
+.chat-panel .prompt-wrapper :where(.file-upload-wrapper, i, img) {
+    position: relative;
+    height: 40px;
+    width: 40px;
+}
+.chat-panel .prompt-wrapper i {
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    background: var(--secondary-color);
+    transition: 0.3s ease;
+}
+.chat-panel .prompt-wrapper :is(i:hover, .file-icon, #cancel-file-btn) {
+    background: var(--secondary-hover-color);
+}
+.chat-panel #send-prompt-btn {
+    color: #fff;
+    display: none;
+    background: #1d7efd;
+}
+.chat-panel .prompt-input:not(:placeholder-shown) ~ .prompt-actions #send-prompt-btn { display: flex; }
+.chat-panel #send-prompt-btn:hover { background: #0264e3; }
+.chat-panel .file-upload-wrapper :where(i, img) {
+    position: absolute;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+}
+.chat-panel .file-upload-wrapper #add-file-btn,
+.chat-panel .file-upload-wrapper.active.img-attached img,
+.chat-panel .file-upload-wrapper.active.file-attached .file-icon,
+.chat-panel .file-upload-wrapper.active:hover #cancel-file-btn { display: flex; }
+.chat-panel .file-upload-wrapper.active #add-file-btn { display: none; }
+.chat-panel :is(#cancel-file-btn, #stop-response-btn:hover) { color: #d62939; }
+.chat-panel .file-icon { color: #1d7efd; }
+.chat-panel #stop-response-btn,
+body.bot-responding .chat-panel .file-upload-wrapper { display: none; }
+body.bot-responding .chat-panel #stop-response-btn { display: flex; }
+.chat-panel .disclaimer-text {
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 12px 10px 0;
+    color: var(--placeholder-color);
+}
+
+/* ============ Checklist panel ============ */
+.checklist-panel {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    padding: 44px 44px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(255,255,255,0.10), transparent 45%),
+        linear-gradient(150deg, #1d7efd 0%, #6f4bff 62%, #4d2ee0 100%);
+    overflow-y: auto;
+}
+
+.checklist-card {
+    max-width: 460px;
+}
+.checklist-card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+.progress-ring {
+    position: relative;
+    height: 64px;
+    width: 64px;
+    flex-shrink: 0;
+}
+.progress-ring svg { height: 100%; width: 100%; transform: rotate(-90deg); }
+.ring-track, .ring-fill {
+    fill: none;
+    stroke-width: 5;
+}
+.ring-track { stroke: rgba(255,255,255,0.28); }
+.ring-fill {
+    stroke: #ffffff;
+    stroke-linecap: round;
+    stroke-dasharray: 169.6;
+    stroke-dashoffset: 169.6;
+    transition: stroke-dashoffset 0.5s ease;
+}
+.progress-count {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+}
+.checklist-card-title .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.4px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2px;
+}
+.checklist-card-title h2 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+.progress-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+}
+
+.checklist {
+    list-style: none;
+    position: relative;
+    padding-left: 4px;
+}
+.checklist-item {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding-bottom: 26px;
+}
+.checklist-item::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 26px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.32);
+}
+.checklist-item:last-child::before { display: none; }
+.checklist-item:last-child { padding-bottom: 0; }
+.check-dot {
+    flex-shrink: 0;
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: transparent;
+    font-size: 0.7rem;
+    transition: 0.3s ease;
+}
+.checklist-item.done .check-dot {
+    background: #fff;
+    color: #4d2ee0;
+    border-color: #fff;
+}
+.item-body { padding-top: 1px; }
+.item-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 4px;
+}
+.item-label i { font-size: 0.75rem; }
+.item-value {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    transition: 0.3s ease;
+}
+.checklist-item.done .item-value { color: #fff; }
+
+.generate-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 18px;
+    padding: 18px 20px;
+    max-width: 460px;
+    box-shadow: 0 14px 30px rgba(20,10,60,0.25);
+}
+.generate-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: #14101f;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.generate-btn:hover { background: #241c3a; }
+.generate-btn:disabled {
+    background: #d8d6e0;
+    color: #948fa3;
+    cursor: not-allowed;
+}
+.generate-btn:disabled:hover { background: #d8d6e0; }
+.generate-btn.loading i { animation: rotate 1s linear infinite; }
+.generate-sub {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    text-align: center;
+    color: #6a6478;
+}
+
+@media (max-width: 900px) {
+    .planner { flex-direction: column; }
+    .chat-panel {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: 58%;
+        border-right: none;
+        border-bottom: 1px solid var(--secondary-color);
+    }
+    .checklist-panel {
+        height: 42%;
+        padding: 24px 20px;
+    }
+    .checklist-card-title h2 { font-size: 1.25rem; }
+}
+.chat-panel .prompt-container{
+    position: relative;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 0;
+    background: var(--primary-color);
+}

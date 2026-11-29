@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Your AI-built trip itinerary from Raoute — day-by-day plan, stays, and highlights.">
+    <title>Raoute — Your Itinerary</title>
+    <link rel="icon" href="img/raoute_logo1.ico" sizes="any">
+    <link rel="icon" href="img/raoute_logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="img/raoute_logo1-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/raoute_logo1-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#fff9f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="itinerary.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+</head>
+<body>
+    <header class="itin-header">
+        <a href="planning.html" class="brand"><i class="fa-solid fa-arrow-left"></i>Raoute<span class="dot">.</span></a>
+        <div class="trip-meta-pill" id="trip-meta-pill"></div>
+        <div class="itin-header-actions">
+            <button id="save-trip-btn" class="ghost-btn save-btn" title="Save this trip to your account"><i class="fa-regular fa-bookmark"></i><span>Save trip</span></button>
+            <button id="edit-trip-btn" class="ghost-btn"><i class="fa-solid fa-comment-dots"></i>Keep chatting</button>
+            <i id="theme-toggle-btn" class="fa-solid fa-sun"></i>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                    <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                    <a href="terms.html" class="dropdown-item"><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="itin-container" id="itin-container">
+        <!--Populated by itinerary.js-->
+        <div class="itin-loading" id="itin-loading">
+            <i class="fa-solid fa-circle-notch"></i>
+            <p>Loading your itinerary...</p>
+        </div>
+    </main>
+
+    <!--Day detail overlay (Tier 2: place list + map, Tier 3: place detail swaps into the list panel)-->
+    <div class="day-modal" id="day-modal" aria-hidden="true">
+        <div class="day-modal-backdrop" id="day-modal-backdrop"></div>
+        <div class="day-modal-panel">
+            <header class="day-modal-header">
+                <div class="day-modal-heading">
+                    <p class="day-modal-eyebrow" id="day-modal-eyebrow">Day 1 · Oct 1</p>
+                    <h2 id="day-modal-title">Day title</h2>
+                </div>
+                <div class="day-modal-nav">
+                    <button id="day-modal-prev" class="modal-icon-btn" aria-label="Previous day"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button id="day-modal-next" class="modal-icon-btn" aria-label="Next day"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button id="day-modal-close" class="modal-icon-btn modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </header>
+            <div class="day-modal-body">
+                <div class="day-modal-list" id="day-modal-list"><!--Level 2 (place list) or Level 3 (place detail) renders here--></div>
+                <div class="day-modal-map">
+                    <iframe id="day-modal-map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+                    <a id="day-modal-map-expand" class="map-expand-btn" href="#" target="_blank" rel="noopener" aria-label="Open in Google Maps"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Full route map overlay: the whole trip's route as a real interactive Google Map-->
+    <div class="route-map-modal" id="route-map-modal" aria-hidden="true">
+        <div class="route-map-backdrop" id="route-map-backdrop"></div>
+        <div class="route-map-panel">
+            <header class="route-map-header">
+                <p><i class="fa-solid fa-route"></i>Full trip route</p>
+                <button id="route-map-close" class="modal-icon-btn modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <iframe id="route-map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+        </div>
+    </div>
+
+    <!--Hotel detail overlay: tabbed Overview / Amenities / Rooms / Reviews / Policies-->
+    <div class="hotel-modal" id="hotel-modal" aria-hidden="true">
+        <div class="hotel-modal-backdrop" id="hotel-modal-backdrop"></div>
+        <div class="hotel-modal-panel">
+            <header class="day-modal-header">
+                <div class="day-modal-heading">
+                    <p class="day-modal-eyebrow" id="hotel-modal-eyebrow">Trip plan</p>
+                    <h2 id="hotel-modal-title">Hotel name</h2>
+                </div>
+                <button id="hotel-modal-close" class="modal-icon-btn modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <nav class="hotel-tabs" id="hotel-tabs">
+                <button type="button" class="hotel-tab active" data-tab="overview">Overview</button>
+                <button type="button" class="hotel-tab" data-tab="amenities">Amenities</button>
+                <button type="button" class="hotel-tab" data-tab="rooms">Rooms</button>
+                <button type="button" class="hotel-tab" data-tab="reviews">Reviews</button>
+                <button type="button" class="hotel-tab" data-tab="policies">Policies</button>
+            </nav>
+            <div class="hotel-modal-body" id="hotel-modal-body"></div>
+            <div class="hotel-select-bar" id="hotel-select-bar">
+                <p>Ready to book this stay instead?</p>
+                <button type="button" id="hotel-select-bar-btn" class="select-hotel-btn"><i class="fa-solid fa-check"></i>Select this hotel</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Hotel search/Change: filterable list of 10 AI-suggested candidate hotels-->
+    <div class="hotel-search-modal" id="hotel-search-modal" aria-hidden="true">
+        <div class="hotel-search-backdrop" id="hotel-search-backdrop"></div>
+        <div class="hotel-search-panel">
+            <header class="day-modal-header">
+                <div class="day-modal-heading">
+                    <p class="day-modal-eyebrow">Trip plan</p>
+                    <h2 id="hotel-search-title">Change hotel</h2>
+                </div>
+                <button id="hotel-search-close" class="modal-icon-btn modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="hotel-search-body">
+                <aside class="hotel-filters" id="hotel-filters">
+                    <p class="filter-title">Nightly budget</p>
+                    <input type="range" id="filter-budget" min="20" max="500" step="10" value="500">
+                    <p class="filter-budget-val" id="filter-budget-val">Up to $500/night</p>
+                    <p class="filter-title">Star rating</p>
+                    <div class="filter-chip-row" id="filter-stars">
+                        <button type="button" class="filter-chip" data-star="3">3★+</button>
+                        <button type="button" class="filter-chip" data-star="4">4★+</button>
+                        <button type="button" class="filter-chip" data-star="5">5★</button>
+                    </div>
+                    <p class="filter-title">Amenities</p>
+                    <label class="filter-check"><input type="checkbox" value="breakfast"> Free breakfast</label>
+                    <label class="filter-check"><input type="checkbox" value="pool"> Pool</label>
+                    <label class="filter-check"><input type="checkbox" value="wifi"> Free WiFi</label>
+                    <label class="filter-check"><input type="checkbox" value="gym"> Gym</label>
+                    <label class="filter-check"><input type="checkbox" value="spa"> Spa</label>
+                </aside>
+                <div class="hotel-search-results" id="hotel-search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!--Operator info popup: ride-hailing / taxi company (Uber, Green SM, ...)-->
+    <div class="operator-modal" id="operator-modal" aria-hidden="true">
+        <div class="operator-modal-backdrop" id="operator-modal-backdrop"></div>
+        <div class="operator-modal-panel">
+            <header class="day-modal-header">
+                <div class="day-modal-heading">
+                    <p class="day-modal-eyebrow">Getting around</p>
+                    <h2>Transport company</h2>
+                </div>
+                <button id="operator-modal-close" class="modal-icon-btn modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="operator-modal-body" id="operator-modal-body"></div>
+        </div>
+    </div>
+
+    <!--Lightbox: reused by both the place gallery and the hotel gallery-->
+    <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <button id="lightbox-close" class="modal-icon-btn modal-close-btn lightbox-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button id="lightbox-prev" class="modal-icon-btn lightbox-nav-btn prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="lightbox-image" src="" alt="">
+        <button id="lightbox-next" class="modal-icon-btn lightbox-nav-btn next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script src="config.js"></script>
+    <script src="journey.js"></script>
+    <script src="itinerary.js"></script>
+</body>
+</html>

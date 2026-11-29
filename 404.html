@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <!-- trang này hiện ở mọi đường dẫn sai, nên mọi liên kết tính từ thư mục gốc -->
+    <base href="/">
+    <title>Raoute — Page not found</title>
+    <link rel="icon" href="img/raoute_logo1.ico" sizes="any">
+    <link rel="icon" href="img/raoute_logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="img/raoute_logo1-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/raoute_logo1-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#fff9f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+    <style>
+        body.nf-body { height: auto; min-height: 100vh; display: block; overflow-y: auto; }
+        .nf { max-width: 720px; margin: 0 auto; padding: 56px 20px 90px; text-align: center; }
+        .nf svg { display: block; width: 100%; height: auto; margin-bottom: 28px; color: var(--text-color); }
+        .nf h1 { text-wrap: balance; margin: 0 0 12px; font-family: var(--pg-display, system-ui), system-ui, sans-serif; font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; color: var(--text-color); }
+        .nf p { max-width: 46ch; margin: 0 auto 28px; line-height: 1.65; color: var(--subheading-color); }
+        .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .nf-actions a { padding: 13px 24px; border: 1.5px solid var(--text-color); border-radius: 999px; font-weight: 700; font-size: 0.92rem; text-decoration: none; color: var(--text-color); }
+        .nf-actions a:first-child { background: var(--text-color); color: var(--primary-color); }
+        .nf-actions a:focus-visible { outline: 3px solid #e23a5c; outline-offset: 3px; }
+    </style>
+</head>
+<body class="light-theme nf-body">
+    <nav class="topnav">
+        <a href="index.html" class="topnav-logo">Raoute<span>.</span></a>
+        <div class="topnav-links">
+            <a href="index.html?tab=destinations">Destinations</a>
+            <a href="index.html?tab=occasions">Occasions</a>
+            <a href="foodtour.html">Food Tour</a>
+            <a href="account.html#trips">My Trips</a>
+            <a href="#" data-soon>My Bookings</a>
+        </div>
+        <div class="topnav-actions">
+            <a href="planning.html" class="new-itinerary-btn"><i class="fa-solid fa-plus"></i>New Itinerary</a>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="faq.html" class="dropdown-item"><i class="fa-solid fa-clipboard-question"></i><span>FAQ</span></a>
+                    <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                    <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                    <a href="terms.html" class="dropdown-item"><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="nf" data-no-i18n>
+        <svg viewBox="0 0 640 150" aria-hidden="true" fill="none">
+            <path d="M24 112 C 110 112, 130 40, 220 44 S 340 118, 420 100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M420 100 C 470 88, 490 40, 590 34" stroke="#e23a5c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+            <g stroke="currentColor" stroke-width="5"><circle cx="24" cy="112" r="10"/><circle cx="220" cy="44" r="10"/><circle cx="420" cy="100" r="10"/></g>
+            <circle cx="590" cy="34" r="26" stroke="#e23a5c" stroke-width="3" stroke-dasharray="6 7"/>
+            <text x="590" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#e23a5c" font-family="system-ui, sans-serif">?</text>
+        </svg>
+        <h1 id="nf-title">This stop isn't on the route</h1>
+        <p id="nf-text">The page you're looking for doesn't exist or has moved. Check the address, or pick up your trip from here.</p>
+        <div class="nf-actions">
+            <a href="index.html" id="nf-home">Go to the home page</a>
+            <a href="planning.html" id="nf-plan">Plan a trip</a>
+            <a href="foodtour.html" id="nf-food">Open Food Tour</a>
+        </div>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script>
+        (() => {
+            const T = {
+                en: ["This stop isn't on the route", "The page you're looking for doesn't exist or has moved. Check the address, or pick up your trip from here.", "Go to the home page", "Plan a trip", "Open Food Tour"],
+                vi: ["Điểm dừng này không có trên lộ trình", "Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Hãy kiểm tra lại địa chỉ, hoặc tiếp tục chuyến đi từ đây.", "Về trang chủ", "Lên kế hoạch", "Mở Food Tour"],
+                es: ["Esta parada no está en la ruta", "La página que buscas no existe o se ha movido. Revisa la dirección o retoma tu viaje desde aquí.", "Ir al inicio", "Planear un viaje", "Abrir Food Tour"]
+            };
+            const show = () => {
+                const s = window.RaouteSettings && RaouteSettings.state, x = T[(s && s.lang) || "en"] || T.en;
+                ["nf-title", "nf-text", "nf-home", "nf-plan", "nf-food"].forEach((id, i) => { document.getElementById(id).textContent = x[i]; });
+            };
+            document.addEventListener("raoute:settings-changed", show);
+            show();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Contact Raoute — chat with our assistant, send feedback, or get in touch with the right person.">
+    <title>Raoute — Contact</title>
+    <link rel="icon" href="img/raoute_logo1.ico" sizes="any">
+    <link rel="icon" href="img/raoute_logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="img/raoute_logo1-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/raoute_logo1-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#fff9f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="contact.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+</head>
+<body class="light-theme contact-body">
+    <!--Top navbar (same component as the other pages)-->
+    <nav class="topnav">
+        <a href="index.html" class="topnav-logo">Raoute<span>.</span></a>
+        <div class="topnav-links">
+            <a href="index.html?tab=destinations">Destinations</a>
+            <a href="index.html?tab=occasions">Occasions</a>
+            <a href="foodtour.html">Food Tour</a>
+            <a href="account.html#trips">My Trips</a>
+            <a href="#" data-soon>My Bookings</a>
+        </div>
+        <div class="topnav-actions">
+            <a href="planning.html" class="new-itinerary-btn"><i class="fa-solid fa-plus"></i>New Itinerary</a>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                    <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                    <a href="terms.html" class="dropdown-item"><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="contact-main" data-no-i18n>
+        <section class="contact-hero">
+            <h1><span data-t="title">Contact</span> <span class="grad" data-t="titleGrad">us</span></h1>
+            <p data-t="subtitle">Get in touch with the right person</p>
+        </section>
+
+        <!--Chat with us-->
+        <section class="chat-promo">
+            <span class="blob b1"></span><span class="blob b2"></span>
+            <h2 data-t="chatTitle">Chat with us</h2>
+            <p data-t="chatSub">Questions about Raoute? Feedback? Our assistant answers instantly, any time.</p>
+            <button type="button" class="start-chat-btn" id="start-chat"><i class="fa-regular fa-comment-dots"></i><span data-t="chatCta">Start a conversation with us!</span></button>
+        </section>
+
+        <!--Who to contact-->
+        <section class="contact-grid">
+            <article class="contact-card">
+                <span class="cc-icon hot"><i class="fa-regular fa-newspaper"></i></span>
+                <h3 data-t="c1t">Media / Creator contacts</h3>
+                <p data-t="c1d">For all press and creator enquiries, please write to Kara, Raoute's founder.</p>
+                <a class="cc-mail" data-mail="c1s" href="#"></a>
+            </article>
+            <article class="contact-card">
+                <span class="cc-icon fresh"><i class="fa-regular fa-handshake"></i></span>
+                <h3 data-t="c2t">Partnership contacts</h3>
+                <p data-t="c2d">Would you like to add your supply to Raoute or build your own travel solution? Let's talk.</p>
+                <a class="cc-mail" data-mail="c2s" href="#"></a>
+            </article>
+            <article class="contact-card">
+                <span class="cc-icon cool"><i class="fa-solid fa-headset"></i></span>
+                <h3 data-t="c3t">Booking &amp; Trip help</h3>
+                <p data-t="c3d">For trouble with an itinerary or urgent travel questions. Bookings are completed on the partner's own website, so for payments or tickets please also contact that provider.</p>
+                <a class="cc-mail" data-mail="c3s" href="#"></a>
+            </article>
+            <article class="contact-card">
+                <span class="cc-icon sun"><i class="fa-regular fa-envelope"></i></span>
+                <h3 data-t="c4t">Others</h3>
+                <p data-t="c4d">For general enquiries, please contact us at</p>
+                <a class="cc-mail" data-mail="c4s" href="#"></a>
+            </article>
+        </section>
+    </main>
+
+    <!--Chat assistant-->
+    <button type="button" class="cw-launcher" id="cw-launcher" aria-label="Open chat"><i class="fa-regular fa-comment-dots"></i></button>
+    <section class="cw" id="cw" role="dialog" aria-label="Raoute assistant" aria-hidden="true" data-no-i18n>
+        <header class="cw-head">
+            <span class="cw-head-av"><i class="fa-solid fa-compass"></i></span>
+            <div class="cw-head-text">
+                <b data-t="botName">Raoute Assistant</b>
+                <span><i class="cw-dot"></i><em data-t="botStatus">AI assistant · replies instantly</em></span>
+            </div>
+            <button type="button" class="cw-close" id="cw-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="cw-msgs" id="cw-msgs" aria-live="polite"></div>
+        <form class="cw-input" id="cw-input" autocomplete="off">
+            <input type="text" id="cw-text" maxlength="500" data-tp="placeholder" placeholder="Type your question...">
+            <button type="submit" class="cw-send-btn" aria-label="Send"><i class="fa-solid fa-arrow-up"></i></button>
+        </form>
+        <p class="cw-foot" data-t="botFoot">AI-assisted answers. For anything important, email us.</p>
+    </section>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script src="config.js"></script>
+    <script src="contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* ===================== Trip finder ("Find your next trip") ===================== */
+.trip-finder {
+    max-width: 1180px;
+    margin: 60px auto 20px;
+    padding: 0 20px;
+}
+.trip-finder-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 22px;
+}
+.finder-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.finder-tab {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid var(--secondary-hover-color);
+    background: none;
+    color: var(--text-color);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.finder-tab.active {
+    background: linear-gradient(135deg, #1d7efd, #8f6fff);
+    border-color: transparent;
+    color: #fff;
+}
+.finder-tab:not(.active):hover { background: var(--secondary-color); }
+
+.finder-pane { display: none; }
+.finder-pane.active { display: block; }
+
+.finder-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.finder-pill {
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--secondary-hover-color);
+    background: none;
+    color: var(--subheading-color);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.finder-pill.active {
+    background: rgba(29,126,253,0.16);
+    border-color: #1d7efd;
+    color: #1d7efd;
+}
+.finder-pill:not(.active):hover { background: var(--secondary-color); color: var(--text-color); }
+
+.finder-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+.finder-card {
+    position: relative;
+    height: 240px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--secondary-color);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.finder-card.hidden { display: none; }
+.finder-card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(0,0,0,0.22); }
+.finder-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.finder-card-content {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 16px;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 60%, transparent 100%);
+}
+.finder-card-content h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.finder-card-content p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.85);
+}
+
+@media (max-width: 980px) {
+    .finder-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .finder-grid { grid-template-columns: 1fr; }
+    .trip-finder-title { font-size: 1.6rem; }
+}
+
+/* ===================== Site footer ===================== */
+.site-footer {
+    max-width: 1180px;
+    margin: 70px auto 0;
+    padding: 40px 20px 10px;
+    border-top: 1px solid var(--secondary-color);
+}
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-bottom: 30px;
+}
+.footer-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 14px;
+}
+.footer-col a {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--subheading-color);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.2s ease;
+}
+.footer-col a:hover { color: #1d7efd; }
+
+.footer-divider {
+    border: none;
+    height: 1px;
+    background: var(--secondary-color);
+    margin-bottom: 20px;
+}
+.footer-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 30px;
+}
+.footer-credit p {
+    font-size: 0.82rem;
+    color: var(--subheading-color);
+    line-height: 1.6;
+}
+.footer-credit i { color: #8f6fff; margin: 0 2px; }
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.footer-social a {
+    font-size: 0.85rem;
+    color: var(--subheading-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.footer-social a:hover { color: var(--text-color); }
+
+.scroll-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 106px;
+    z-index: 20;
+    height: 46px;
+    width: 46px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: var(--secondary-hover-color);
+    color: var(--text-color);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    transition: 0.2s ease;
+}
+.scroll-top-btn.visible { display: flex; }
+.scroll-top-btn:hover { background: #1d7efd; color: #fff; }
+
+@media (max-width: 760px) {
+    .footer-columns { grid-template-columns: repeat(2, 1fr); }
+    .scroll-top-btn { right: 16px; bottom: 96px; }
+}
+
+/* ===== Safeguard: the "Itinerary Adapts to You" carousel is always ONE horizontal, scrollable row =====
+   (layout properties only — card size, spacing and colours still come from style.css) */
+html body ul.recommended {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+}
+html body ul.recommended > .recommended-items { flex-shrink: 0 !important; }
+/* same thing if the list ever loses its class */
+html body ul:has(> .recommended-items) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+}
+html body ul:has(> .recommended-items) > .recommended-items { flex-shrink: 0 !important; }
+
+/* ===== Vietnam Food Tour banner (home page) ===== */
+.food-promo { max-width: 1180px; margin: 44px auto 0; padding: 0 20px; }
+.food-promo-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 34px 40px; border-radius: 24px;
+    background: linear-gradient(135deg, #e0575a 0%, #f6a23a 100%); color: #fff; overflow: hidden;
+}
+.food-promo-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.95; }
+.food-promo-text h2 { font-size: 1.9rem; font-weight: 700; margin: 8px 0 10px; }
+.food-promo-text p { max-width: 520px; line-height: 1.55; opacity: 0.96; }
+.food-promo-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 24px; border-radius: 30px; background: #fff; color: #c2412d; font-weight: 700; text-decoration: none; }
+.food-promo-btn:hover { background: #fff3ea; }
+.food-promo-art { font-size: 5.5rem; opacity: 0.35; flex-shrink: 0; }
+@media (max-width: 640px) {
+    .food-promo-card { flex-direction: column; align-items: flex-start; padding: 26px 24px; }
+    .food-promo-art { display: none; }
+}
+/* ===== Preview cards ("Itinerary Adapts to You", "Explore Vietnam Your Way"): same design, just bigger (x1.35) ===== */
+body .recommended { gap: 22px; padding: 14px 24px 22px; }
+body .recommended .recommended-items { width: 270px; height: 432px; }
+body .recommended .recommended-items .days-badge { top: 16px; right: 16px; padding: 5px 13px; font-size: 16px; }
+body .recommended .recommended-items .card-content { padding: 22px; }
+body .recommended .recommended-items .card-content .text { font-size: 20px; margin-bottom: 8px; }
+body .recommended .recommended-items .card-content .author { font-size: 16px; }
+@media (max-width: 760px) {
+    body .recommended { gap: 16px; padding: 12px 16px 20px; }
+    body .recommended .recommended-items { width: 220px; height: 352px; }
+    body .recommended .recommended-items .card-content .text { font-size: 17px; }
+    body .recommended .recommended-items .card-content .author { font-size: 13px; }
+    body .recommended .recommended-items .days-badge { font-size: 13px; }
+}
+
+
+/* ===== Soft intro: fade the page in, with the navbar sliding down and the content rising (like the Food Tour page) ===== */
+body { transition: opacity 0.55s ease; }
+/* 'backwards' (not 'both'): once the intro ends nothing is left applied. A transform that stays in effect would turn these elements into the
+   containing block of every position:fixed child, so the chat bar would scroll away with the page and the account menu would break. */
+body.intro-in .topnav { animation: introDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+body.intro-in .container { animation: introRise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s backwards; }
+@keyframes introDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes introRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+    body.intro-in .topnav, body.intro-in .container { animation: none; }
+}

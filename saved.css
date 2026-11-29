@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--Soft intro: the page stays invisible until styles and fonts are ready, then fades in (a safety timer reveals it after 2.5 s no matter what)-->
+    <style>html.intro-wait body { opacity: 0; }</style>
+    <script>document.documentElement.classList.add("intro-wait");setTimeout(function(){document.documentElement.classList.remove("intro-wait")},2500);</script>
+    <noscript><style>html.intro-wait body { opacity: 1; }</style></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Raoute is an AI-powered travel planner that helps you discover destinations and create personalized trips across America.">
+    <title>Raoute</title>
+    <link rel="icon" href="img/raoute-ai.png" type="image/x-icon">
+    <!--Link Font Awesome for Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=attach_file_add" />
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="home-extras.css" type="text/css">
+    <style id="food-promo-style">
+    /* Vietnam Food Tour banner — kept inline so the banner always ships together with its styling */
+    .food-promo { max-width: 1180px; margin: 44px auto 0; padding: 0 20px; }
+    .food-promo-card {
+        display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 34px 40px; border-radius: 24px;
+        background: linear-gradient(135deg, #e0575a 0%, #f6a23a 100%); color: #fff; overflow: hidden;
+    }
+    .food-promo-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.95; }
+    .food-promo-text h2 { font-size: 1.9rem; font-weight: 700; margin: 8px 0 10px; }
+    .food-promo-text p { max-width: 520px; line-height: 1.55; opacity: 0.96; }
+    .food-promo-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 24px; border-radius: 30px; background: #fff; color: #c2412d; font-weight: 700; text-decoration: none; }
+    .food-promo-btn:hover { background: #fff3ea; }
+    .food-promo-art { font-size: 5.5rem; opacity: 0.35; flex-shrink: 0; }
+    @media (max-width: 640px) {
+        .food-promo-card { flex-direction: column; align-items: flex-start; padding: 26px 24px; }
+        .food-promo-art { display: none; }
+    }
+    </style>
+    <link rel="stylesheet" href="theme.css" type="text/css">
+</head>
+<body class="light-theme">
+    <!--Top navbar: logo, nav links, +New Itinerary, account menu-->
+    <nav class="topnav">
+        <a href="index.html" class="topnav-logo">Raoute<span>.</span></a>
+        <div class="topnav-links">
+            <a href="index.html?tab=destinations">Destinations</a>
+            <a href="index.html?tab=occasions">Occasions</a>
+            <a href="foodtour.html">Food Tour</a>
+            <a href="account.html#trips">My Trips</a>
+            <a href="#" data-soon>My Bookings</a>
+        </div>
+        <div class="topnav-actions">
+            <a href="planning.html" class="new-itinerary-btn"><i class="fa-solid fa-plus"></i>New Itinerary</a>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!--App Header-->
+        <header class="app-header">
+            <h1 class="heading">FIND THE PERFECT ITINERARY FOR YOU</h1>
+            <h2 class="sub-heading">DISCUSS WITH US NOW!</h2>
+        </header>
+
+        <!--Suggestions List-->
+        <ul class="suggestions">
+            <li class="suggestions-item" data-destination="California" data-query="Create a 7-day California itinerary for a birthday getaway.">
+                <p class="text">Create a 7-day California itinerary for a birthday getaway.</p>
+                <i class="fa-solid fa-square-parking"></i>
+            </li>
+            <li class="suggestions-item" data-destination="Miami" data-query="Best 7-day beach vacation itinerary for Miami">
+                <p class="text">Best 7-day beach vacation itinerary for Miami</p>
+                <i class="fa-solid fa-umbrella-beach"></i>
+            </li>
+            <li class="suggestions-item" data-destination="New York City" data-query="Best way to explore New York City without missing top sights">
+                <p class="text">Best way to explore New York City without missing top sights</p>
+                <i class="fa-solid fa-city"></i>
+            </li>
+            <li class="suggestions-item" data-destination="Washington" data-query="Washington in 6 days: food, culture & bucket-list stops">
+                <p class="text">Washington in 6 days: food, culture & bucket-list stops</p>
+                <i class="fa-solid fa-volleyball"></i>
+            </li>
+            <li class="suggestions-item" data-destination="Colorado" data-query="Colorado 4-day outdoor adventure: Rocky Mountain national park and alpine lakes">
+                <p class="text">4 days in Colorado: Rocky Mountain lakes & alpine hikes</p>
+                <i class="fa-solid fa-mountain"></i>
+            </li>
+            <li class="suggestions-item" data-destination="Nevada" data-query="Nevada 4 days: Las Vegas shows, Red Rock Canyon & Valley of Fire">
+                <p class="text">4 days in Nevada: Las Vegas strip & desert park drives</p>
+                <i class="fa-solid fa-dice"></i>
+            </li>
+            <li class="suggestions-item" data-destination="Arizona" data-query="Arizona 5-day itinerary: Grand Canyon, Sedona vortexes & Horseshoe Bend">
+                <p class="text">Arizona 5 days: Grand Canyon & Sedona red rocks</p>
+                <i class="fa-solid fa-compass"></i>
+            </li>
+        </ul>
+
+        <br><br><br><br><br><br>
+        <!--Recommended Trips-->
+        <header class="app-header">
+            <h2 class="sub-heading">Intinerary Adapts to You</h2>
+        </header>
+        <ul class="recommended">
+            <li class="recommended-items" data-destination="California" data-days="7 Days" data-query="Plan a 7-day Pacific Coast Highway & Ocean Sunset Drive trip in California">
+                <span class="days-badge">7 Days</span>
+                <img src="img/california.jpg">
+                <div class="card-content">
+                    <h3 class="text">Pacific Coast Highway & Ocean Sunset Drive</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Florida" data-days="5 Days" data-query="Plan a 5-day Miami Beach Vibe & Key West Escape trip in Florida">
+                <span class="days-badge">5 Days</span>
+                <img src="img/florida.jpg">
+                <div class="card-content">
+                    <h3 class="text">Miami Beach Vibe & Key West Escape</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Nevada" data-days="4 Days" data-query="Plan a 4-day Lights & Grand Canyon Helicopter Tour trip in Nevada">
+                <span class="days-badge">4 Days</span>
+                <img src="img/nevada.jpg">
+                <div class="card-content">
+                    <h3 class="text">Lights & Grand Canyon Helicopter Tour</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="New York" data-days="5 Days" data-query="Plan a 5-day Skyline, Central Park & Broadway Nights trip in New York">
+                <span class="days-badge">5 Days</span>
+                <img src="img/newyork.jpg">
+                <div class="card-content">
+                    <h3 class="text">Skyline, Central Park & Broadway Nights</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Texas" data-days="6 Days" data-query="Plan a 6-day Live Music & Riverwalk trip in Texas">
+                <span class="days-badge">6 Days</span>
+                <img src="img/texas.jpg">
+                <div class="card-content">
+                    <h3 class="text">Live Music & Riverwalk</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="New Mexico" data-days="4 Days" data-query="Plan a 4-day Desert Arts & Hot Air Balloon Ride trip in New Mexico">
+                <span class="days-badge">4 Days</span>
+                <img src="img/newmexico.jpg">
+                <div class="card-content">
+                    <h3 class="text">Desert Arts & Hot Air Balloon Ride</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Washington DC" data-days="3 Days" data-query="Plan a 3-day Historic Monuments & Smithsonian Museum Tour trip in Washington DC">
+                <span class="days-badge">3 Days</span>
+                <img src="img/washingtondc.jpg">
+                <div class="card-content">
+                    <h3 class="text">Historic Monuments & Smithsonian Museum Tour</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Hawaii" data-days="8 Days" data-query="Plan an 8-day Oahu Island Hopping & Volcanic Beach Getaway trip in Hawaii">
+                <span class="days-badge">8 Days</span>
+                <img src="img/hawai.jpg">
+                <div class="card-content">
+                    <h3 class="text">Oahu Island Hopping & Volcanic Beach Getaway</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Georgia" data-days="4 Days" data-query="Plan a 4-day Savannah Southern Charm & Historic Streets trip in Georgia">
+                <span class="days-badge">4 Days</span>
+                <img src="img/georgia.jpg">
+                <div class="card-content">
+                    <h3 class="text">avannah Southern Charm & Historic Streets</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+        </ul>
+
+        <br><br><br>
+        <!--Recommended Trips — Vietnam-->
+        <header class="app-header">
+            <h2 class="sub-heading">Explore Vietnam Your Way</h2>
+        </header>
+        <ul class="recommended">
+            <li class="recommended-items" data-destination="Da Lat" data-days="4 Days" data-query="Plan a 4-day Pine Hills, Flower Gardens &amp; Cozy Cafés trip in Da Lat, Vietnam">
+                <span class="days-badge">4 Days</span>
+                <img src="img/dalat.jpg">
+                <div class="card-content">
+                    <h3 class="text">Pine Hills, Flower Gardens &amp; Cozy Cafés</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Da Nang" data-days="4 Days" data-query="Plan a 4-day Dragon Bridge, Marble Mountains &amp; My Khe Beach trip in Da Nang, Vietnam">
+                <span class="days-badge">4 Days</span>
+                <img src="img/danang.jpg">
+                <div class="card-content">
+                    <h3 class="text">Dragon Bridge, Marble Mountains &amp; My Khe Beach</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Ha Long Bay" data-days="3 Days" data-query="Plan a 3-day Overnight Cruise &amp; Limestone Karst Kayaking trip in Ha Long Bay, Vietnam">
+                <span class="days-badge">3 Days</span>
+                <img src="img/halongbay.jpg">
+                <div class="card-content">
+                    <h3 class="text">Overnight Cruise &amp; Limestone Karst Kayaking</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Hanoi" data-days="4 Days" data-query="Plan a 4-day Old Quarter Street Food, Temples &amp; Egg Coffee trip in Hanoi, Vietnam">
+                <span class="days-badge">4 Days</span>
+                <img src="img/hanoi.jpg">
+                <div class="card-content">
+                    <h3 class="text">Old Quarter Street Food, Temples &amp; Egg Coffee</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Ho Chi Minh City" data-days="5 Days" data-query="Plan a 5-day Street Food, War History &amp; Mekong Delta Day Trip trip in Ho Chi Minh City, Vietnam">
+                <span class="days-badge">5 Days</span>
+                <img src="img/hochiminhcity.jpg">
+                <div class="card-content">
+                    <h3 class="text">Street Food, War History &amp; Mekong Delta Day Trip</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Hoi An" data-days="3 Days" data-query="Plan a 3-day Lantern Nights, Tailor Shops &amp; Cooking Classes trip in Hoi An, Vietnam">
+                <span class="days-badge">3 Days</span>
+                <img src="img/hoian.jpg">
+                <div class="card-content">
+                    <h3 class="text">Lantern Nights, Tailor Shops &amp; Cooking Classes</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Hue" data-days="3 Days" data-query="Plan a 3-day Imperial Citadel, Royal Tombs &amp; Perfume River trip in Hue, Vietnam">
+                <span class="days-badge">3 Days</span>
+                <img src="img/hue.jpg">
+                <div class="card-content">
+                    <h3 class="text">Imperial Citadel, Royal Tombs &amp; Perfume River</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Nha Trang" data-days="4 Days" data-query="Plan a 4-day Island Hopping, Snorkeling &amp; Mud Baths trip in Nha Trang, Vietnam">
+                <span class="days-badge">4 Days</span>
+                <img src="img/nhatrang.jpg">
+                <div class="card-content">
+                    <h3 class="text">Island Hopping, Snorkeling &amp; Mud Baths</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+            <li class="recommended-items" data-destination="Phu Quoc" data-days="5 Days" data-query="Plan a 5-day Island Beaches, Night Market &amp; Sunset Sail trip in Phu Quoc, Vietnam">
+                <span class="days-badge">5 Days</span>
+                <img src="img/phuquocisland.jpg">
+                <div class="card-content">
+                    <h3 class="text">Island Beaches, Night Market &amp; Sunset Sail</h3>
+                    <p class="author">Made for Kara</p>
+                </div>
+            </li>
+        </ul>
+
+        <!--Find Your Next Trip (US destinations & occasions)-->
+        <!--Vietnam Food Tour promo-->
+        <section class="food-promo" id="food-promo">
+            <div class="food-promo-card">
+                <div class="food-promo-text">
+                    <p class="food-promo-eyebrow"><i class="fa-solid fa-utensils"></i>Vietnam only</p>
+                    <h2>Vietnam Food Tour</h2>
+                    <p>Breakfast to midnight — a day-by-day plan of famous eateries you can rearrange with drag and drop.</p>
+                    <a href="foodtour.html" class="food-promo-btn"><i class="fa-solid fa-bowl-food"></i>Plan a food tour</a>
+                </div>
+                <div class="food-promo-art" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></div>
+            </div>
+        </section>
+
+        <section class="trip-finder" id="trip-finder">
+            <h2 class="trip-finder-title">Find your next trip</h2>
+            <div class="finder-tabs">
+                <button type="button" class="finder-tab active" data-tab="destinations">Destinations</button>
+                <button type="button" class="finder-tab" data-tab="occasions">Occasions</button>
+            </div>
+
+            <!--Destinations pane: US states only-->
+            <div class="finder-pane active" data-pane="destinations">
+                <div class="finder-pills">
+                    <button type="button" class="finder-pill active" data-filter="top">Top picks</button>
+                    <button type="button" class="finder-pill" data-filter="west">West</button>
+                    <button type="button" class="finder-pill" data-filter="east">East</button>
+                    <button type="button" class="finder-pill" data-filter="south">South</button>
+                    <button type="button" class="finder-pill" data-filter="midwest">Midwest</button>
+                </div>
+                <div class="finder-grid">
+                    <div class="finder-card" data-filter="top west" data-destination="California" data-query="Plan a trip to California: coast, wine country & sunset drives">
+                        <img src="img/find-california.jpg" alt="California">
+                        <div class="finder-card-content"><h3>California</h3><p>Coast, wine & sunshine</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="top west" data-destination="Hawaii" data-query="Plan a trip to Hawaii: islands, volcanoes & beaches">
+                        <img src="img/find-hawaii.jpg" alt="Hawaii">
+                        <div class="finder-card-content"><h3>Hawaii</h3><p>Islands, volcanoes & beaches</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="top east" data-destination="New York" data-query="Plan a trip to New York: skyline, culture & nightlife">
+                        <img src="img/find-newyork.jpg" alt="New York">
+                        <div class="finder-card-content"><h3>New York</h3><p>Skyline, culture & nightlife</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="top south" data-destination="Florida" data-query="Plan a trip to Florida: beaches, theme parks & nightlife">
+                        <img src="img/find-florida.jpg" alt="Florida">
+                        <div class="finder-card-content"><h3>Florida</h3><p>Beaches, theme parks & nightlife</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="top south" data-destination="Texas" data-query="Plan a trip to Texas: live music, BBQ & big skies">
+                        <img src="img/find-texas.jpg" alt="Texas">
+                        <div class="finder-card-content"><h3>Texas</h3><p>Live music, BBQ & big skies</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="west" data-destination="Colorado" data-query="Plan a trip to Colorado: mountains, lakes & alpine hikes">
+                        <img src="img/find-colorado.jpg" alt="Colorado">
+                        <div class="finder-card-content"><h3>Colorado</h3><p>Mountains, lakes & hikes</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="west" data-destination="Arizona" data-query="Plan a trip to Arizona: desert, canyons & red rocks">
+                        <img src="img/find-arizona.jpg" alt="Arizona">
+                        <div class="finder-card-content"><h3>Arizona</h3><p>Desert, canyons & red rocks</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="west" data-destination="Nevada" data-query="Plan a trip to Nevada: neon lights & desert parks">
+                        <img src="img/find-nevada.jpg" alt="Nevada">
+                        <div class="finder-card-content"><h3>Nevada</h3><p>Neon lights & desert parks</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="east" data-destination="Washington DC" data-query="Plan a trip to Washington DC: history, monuments & museums">
+                        <img src="img/find-dc.jpg" alt="Washington DC">
+                        <div class="finder-card-content"><h3>Washington DC</h3><p>History, monuments & museums</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="south" data-destination="Louisiana" data-query="Plan a trip to Louisiana: jazz, food & French charm in New Orleans">
+                        <img src="img/find-louisiana.jpg" alt="Louisiana">
+                        <div class="finder-card-content"><h3>Louisiana</h3><p>Jazz, food & French charm</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="top midwest" data-destination="Illinois" data-query="Plan a trip to Illinois: Chicago skyline, deep-dish & lakefront">
+                        <img src="img/find-illinois.jpg" alt="Illinois">
+                        <div class="finder-card-content"><h3>Illinois</h3><p>Skyline, deep-dish & lakefront</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="midwest" data-destination="Michigan" data-query="Plan a trip to Michigan: Great Lakes & fall color">
+                        <img src="img/find-michigan.jpg" alt="Michigan">
+                        <div class="finder-card-content"><h3>Michigan</h3><p>Great Lakes & fall color</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Occasions pane: US-based trip ideas-->
+            <div class="finder-pane" data-pane="occasions">
+                <div class="finder-pills">
+                    <button type="button" class="finder-pill active" data-filter="celebrations">Celebrations</button>
+                    <button type="button" class="finder-pill" data-filter="family">Family</button>
+                    <button type="button" class="finder-pill" data-filter="couples">Couples</button>
+                    <button type="button" class="finder-pill" data-filter="food">Food & culture</button>
+                    <button type="button" class="finder-pill" data-filter="adventure">Adventure</button>
+                </div>
+                <div class="finder-grid">
+                    <div class="finder-card" data-filter="celebrations" data-destination="Nashville" data-query="Plan a Nashville bachelorette weekend: live music, honky-tonks & rooftop bars">
+                        <img src="img/find-nashville-bachelorette.jpg" alt="Nashville Bachelorette Weekend">
+                        <div class="finder-card-content"><h3>Nashville Bachelorette Weekend</h3><p>Celebration</p></div>
+                    </div>
+                    <div class="finder-card" data-filter="celebrations" data-destination="New Orleans" data-query="Plan a New Orleans Mardi Gras celebration trip">
+                        <img src="img/find-neworleans-mardigras.jpg" alt="New Orleans Mardi Gras Escape">
+                        <div class="finder-card-content"><h3>New Orleans Mardi Gras Escape</h3><p>Celebration</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="family" data-destination="Orlando" data-query="Plan a family theme park week in Orlando, Florida">
+                        <img src="img/find-orlando-family.jpg" alt="Orlando Family Theme Park Week">
+                        <div class="finder-card-content"><h3>Orlando Family Theme Park Week</h3><p>Family trip</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="family" data-destination="Yellowstone" data-query="Plan a family road trip to Yellowstone National Park">
+                        <img src="img/find-yellowstone-family.jpg" alt="Yellowstone Family Road Trip">
+                        <div class="finder-card-content"><h3>Yellowstone Family Road Trip</h3><p>Family trip</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="couples" data-destination="Napa Valley" data-query="Plan a romantic Napa Valley couples getaway with wine tastings">
+                        <img src="img/find-napa-couples.jpg" alt="Napa Valley Couples Getaway">
+                        <div class="finder-card-content"><h3>Napa Valley Couples Getaway</h3><p>Romantic</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="couples" data-destination="Charleston" data-query="Plan a romantic anniversary trip to Charleston, South Carolina">
+                        <img src="img/find-charleston-romantic.jpg" alt="Charleston Romantic Anniversary">
+                        <div class="finder-card-content"><h3>Charleston Romantic Anniversary</h3><p>Romantic</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="food" data-destination="Austin" data-query="Plan an Austin food and live music weekend">
+                        <img src="img/find-austin-food.jpg" alt="Austin Food & Music Weekend">
+                        <div class="finder-card-content"><h3>Austin Food & Music Weekend</h3><p>Food & culture</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="food" data-destination="Santa Fe" data-query="Plan a Santa Fe arts and cuisine trip">
+                        <img src="img/find-santafe-food.jpg" alt="Santa Fe Arts & Cuisine Trip">
+                        <div class="finder-card-content"><h3>Santa Fe Arts & Cuisine Trip</h3><p>Food & culture</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="adventure" data-destination="Moab" data-query="Plan a Moab, Utah adventure trip: canyons, jeeping & hiking">
+                        <img src="img/find-moab-adventure.jpg" alt="Moab Canyon Adventure">
+                        <div class="finder-card-content"><h3>Moab Canyon Adventure</h3><p>Adventure</p></div>
+                    </div>
+                    <div class="finder-card hidden" data-filter="adventure" data-destination="Grand Teton" data-query="Plan a Grand Teton backcountry adventure trip">
+                        <img src="img/find-tetons-adventure.jpg" alt="Grand Teton Backcountry Adventure">
+                        <div class="finder-card-content"><h3>Grand Teton Backcountry Adventure</h3><p>Adventure</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Chats Container-->
+        <div class="chats-container"></div>
+
+
+        <!--Prompt Container-->
+        <div class="prompt-container">
+            <div class="prompt-wrapper">
+                <form action="#" class="prompt-form">
+                    <input type="text" placeholder="Help me plan a budget-friendly itinerary to Michigan" class="prompt-input">
+                    <div class="prompt-actions">
+                        <!--File Upload Wrapper-->
+                        <div class="file-upload-wrapper">
+                            <img src="#" class="file-preview">
+                            <input type="file" accept="image/*, .pdf, .txt, .csv" id="file-input" hidden>
+                            <i class="file-icon fa-solid fa-file"></i>
+                            <i id="add-file-btn" class="fa-solid fa-file-arrow-up"></i>
+                            <i id="cancel-file-btn" class="fa-solid fa-xmark"></i>
+                        </div>
+                        <i id="stop-response-btn" class="fa-solid fa-circle-stop"></i>
+                        <i id="send-prompt-btn" class="fa-solid fa-arrow-up"></i>
+                    </div>
+                </form>
+                <i id="theme-toggle-btn" class="fa-solid fa-sun"></i>
+                <i id="delete-chats-btn" class="fa-solid fa-trash"></i>
+            </div>
+            <p class="disclaimer-text">*Raoute may make mistakes, double-check important information.</p>
+        </div>
+
+        <!--Footer-->
+        <footer class="site-footer">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="#">Blog</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="planning.html">AI Trip Planner</a>
+                    <a href="foodtour.html">Vietnam Food Tour</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Imprint</a>
+                    <a href="#">Cookie settings</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Top States</h4>
+                    <a href="#" class="footer-quick-link" data-destination="California" data-query="Plan a trip to California">California</a>
+                    <a href="#" class="footer-quick-link" data-destination="New York" data-query="Plan a trip to New York">New York</a>
+                    <a href="#" class="footer-quick-link" data-destination="Texas" data-query="Plan a trip to Texas">Texas</a>
+                    <a href="#" class="footer-quick-link" data-destination="Florida" data-query="Plan a trip to Florida">Florida</a>
+                    <a href="#" class="footer-quick-link" data-destination="Hawaii" data-query="Plan a trip to Hawaii">Hawaii</a>
+                    <a href="#">All States</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Plan</h4>
+                    <a href="planning.html">Couples Trip Planner</a>
+                    <a href="planning.html">Family Trip Planner</a>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-credit">
+                    <p>Product by RaTech</p>
+                    <p>© 2026 Raoute. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#">TikTok</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Reddit</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="home-extras.js"></script>
+    <script src="script.js"></script>
+    <script>
+    //Reveal the page once the stylesheets and fonts are ready
+    (function () {
+        var done = false;
+        function go() { if (done) return; done = true; document.documentElement.classList.remove("intro-wait"); document.body.classList.add("intro-in"); }
+        var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        function ready() { Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () { requestAnimationFrame(go); }); }
+        if (document.readyState === "complete") ready(); else window.addEventListener("load", ready);
+    })();
+    </script>
+</body>
+</html>

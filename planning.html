@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Plan your trip with Raoute — chat with your AI travel planner and watch your itinerary checklist come together.">
+    <title>Raoute — Plan Your Trip</title>
+    <link rel="icon" href="img/raoute_logo1.ico" sizes="any">
+    <link rel="icon" href="img/raoute_logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="img/raoute_logo1-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/raoute_logo1-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#fff9f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="planning.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+</head>
+<body>
+    <div class="planner">
+        <!--Chat Panel-->
+        <section class="chat-panel">
+            <header class="chat-panel-header">
+                <a href="index.html" class="brand"><i class="fa-solid fa-arrow-left"></i>Raoute<span class="dot">.</span></a>
+                <div class="chat-panel-header-actions">
+                    <i id="theme-toggle-btn" class="fa-solid fa-sun"></i>
+                    <div class="account-menu-wrapper">
+                        <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                        <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                        <div class="account-dropdown" id="account-dropdown" role="menu">
+                            <div class="sheet-handle"></div>
+                            <div class="account-dropdown-header">
+                                <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                                <div class="who">
+                                    <p class="name">Guest traveler</p>
+                                    <p class="sub">Sign in to save trips across devices</p>
+                                </div>
+                            </div>
+                            <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                            <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                            <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                            <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                            <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                            <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                            <hr class="dropdown-divider">
+                            <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                            <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                            <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                            <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                            <hr class="dropdown-divider">
+                            <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                            <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                            <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                            <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                            <a href="terms.html" class="dropdown-item"><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                            <hr class="dropdown-divider">
+                            <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chats-container"></div>
+
+            <div class="prompt-container">
+                <div class="prompt-wrapper">
+                    <form action="#" class="prompt-form">
+                        <input type="text" placeholder="Ask anything..." class="prompt-input">
+                        <div class="prompt-actions">
+                            <div class="file-upload-wrapper">
+                                <img src="#" class="file-preview">
+                                <input type="file" accept="image/*, .pdf, .txt, .csv" id="file-input" hidden>
+                                <i class="file-icon fa-solid fa-file"></i>
+                                <i id="add-file-btn" class="fa-solid fa-paperclip"></i>
+                                <i id="cancel-file-btn" class="fa-solid fa-xmark"></i>
+                            </div>
+                            <i id="stop-response-btn" class="fa-solid fa-circle-stop"></i>
+                            <i id="send-prompt-btn" class="fa-solid fa-arrow-up"></i>
+                        </div>
+                    </form>
+                </div>
+                <p class="disclaimer-text">AI-assisted travel service. Check important info.</p>
+            </div>
+        </section>
+
+        <!--Checklist Panel-->
+        <aside class="checklist-panel">
+            <div class="checklist-card">
+                <div class="checklist-card-header">
+                    <div class="progress-ring" id="progress-ring">
+                        <svg viewBox="0 0 64 64">
+                            <circle class="ring-track" cx="32" cy="32" r="27"></circle>
+                            <circle class="ring-fill" id="ring-fill" cx="32" cy="32" r="27"></circle>
+                        </svg>
+                        <span class="progress-count" id="progress-count">0/5</span>
+                    </div>
+                    <div class="checklist-card-title">
+                        <p class="eyebrow">Trip checklist</p>
+                        <h2 id="checklist-heading">Let's shape your trip</h2>
+                        <p class="progress-sub" id="progress-sub">0 of 5 captured</p>
+                    </div>
+                </div>
+
+                <ul class="checklist" id="checklist">
+                    <li class="checklist-item" data-field="whereTo">
+                        <span class="check-dot"><i class="fa-solid fa-check"></i></span>
+                        <div class="item-body">
+                            <p class="item-label"><i class="fa-solid fa-location-dot"></i>Where to</p>
+                            <p class="item-value">I'll ask where you'd like to go</p>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-field="whereFrom">
+                        <span class="check-dot"><i class="fa-solid fa-check"></i></span>
+                        <div class="item-body">
+                            <p class="item-label"><i class="fa-solid fa-plane-departure"></i>Where from</p>
+                            <p class="item-value">I'll ask where you're setting off from</p>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-field="who">
+                        <span class="check-dot"><i class="fa-solid fa-check"></i></span>
+                        <div class="item-body">
+                            <p class="item-label"><i class="fa-solid fa-user-group"></i>Who's coming</p>
+                            <p class="item-value">I'll ask who you're travelling with</p>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-field="when">
+                        <span class="check-dot"><i class="fa-solid fa-check"></i></span>
+                        <div class="item-body">
+                            <p class="item-label"><i class="fa-solid fa-calendar-days"></i>When you'd go</p>
+                            <p class="item-value">I'll ask when you'd like to travel</p>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-field="what">
+                        <span class="check-dot"><i class="fa-solid fa-check"></i></span>
+                        <div class="item-body">
+                            <p class="item-label"><i class="fa-solid fa-heart"></i>What you're after</p>
+                            <p class="item-value">I'll ask what would make this trip yours</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="generate-card">
+                <button id="generate-trip-btn" class="generate-btn" disabled><i class="fa-solid fa-wand-magic-sparkles"></i>Generate my trip</button>
+                <p class="generate-sub" id="generate-sub">Answer the 5 questions on the left and I'll build your full itinerary.</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script src="config.js"></script>
+    <script src="planning.js"></script>
+</body>
+</html>

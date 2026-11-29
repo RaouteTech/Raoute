@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kara">
+    <meta name="description" content="Plan a Vietnam food tour from breakfast to late night — famous eateries, a day-by-day timeline, drag and drop.">
+    <title>Raoute — Food Tour</title>
+    <link rel="icon" href="img/raoute_logo1.ico" sizes="any">
+    <link rel="icon" href="img/raoute_logo1.svg" type="image/svg+xml">
+    <link rel="icon" href="img/raoute_logo1-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="img/raoute_logo1-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#fff9f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="nav.css" type="text/css">
+    <link rel="stylesheet" href="settings.css" type="text/css">
+    <link rel="stylesheet" href="foodtour.css" type="text/css">
+    <link rel="stylesheet" href="theme.css" type="text/css">
+    <link rel="stylesheet" href="pages-polish.css" type="text/css">
+</head>
+<body class="light-theme food-body">
+    <nav class="topnav">
+        <a href="index.html" class="topnav-logo">Raoute<span>.</span></a>
+        <div class="topnav-links">
+            <a href="index.html?tab=destinations">Destinations</a>
+            <a href="index.html?tab=occasions">Occasions</a>
+            <a href="foodtour.html" class="active">Food Tour</a>
+            <a href="account.html#trips">My Trips</a>
+            <a href="#" data-soon>My Bookings</a>
+        </div>
+        <div class="topnav-actions">
+            <a href="planning.html" class="new-itinerary-btn"><i class="fa-solid fa-plus"></i>New Itinerary</a>
+            <div class="account-menu-wrapper">
+                <button id="account-avatar-btn" class="account-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><i class="fa-solid fa-user"></i></button>
+                <div class="account-dropdown-backdrop" id="account-dropdown-backdrop"></div>
+                <div class="account-dropdown" id="account-dropdown" role="menu">
+                    <div class="sheet-handle"></div>
+                    <div class="account-dropdown-header">
+                        <span class="avatar-lg"><i class="fa-solid fa-user"></i></span>
+                        <div class="who">
+                            <p class="name">Guest traveler</p>
+                            <p class="sub">Sign in to save trips across devices</p>
+                        </div>
+                    </div>
+                    <a href="planning.html" class="dropdown-item"><i class="fa-solid fa-plus"></i><span>New Itinerary</span></a>
+                    <a href="foodtour.html" class="dropdown-item"><i class="fa-solid fa-utensils"></i><span>Food Tour</span></a>
+                    <a href="account.html#trips" class="dropdown-item"><i class="fa-solid fa-location-dot"></i><span>My Trips</span></a>
+                    <a href="#" class="dropdown-item" data-soon><i class="fa-solid fa-suitcase-rolling"></i><span>My Bookings</span><span class="soon">Soon</span></a>
+                    <a href="account.html#profile" class="dropdown-item"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+                    <a href="usersettings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <hr class="dropdown-divider">
+                    <button type="button" id="dropdown-theme-toggle" class="dropdown-item"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                    <button type="button" class="dropdown-item" data-open-currency><i class="fa-solid fa-coins"></i><span>Currency</span><span class="dropdown-value" data-currency-label>USD</span></button>
+                    <button type="button" class="dropdown-item" data-open-language><i class="fa-solid fa-language"></i><span>Language</span><span class="dropdown-value" data-language-label>English</span></button>
+                    <button type="button" class="dropdown-item" data-toggle-temp><i class="fa-solid fa-temperature-half"></i><span>Temperature</span><span class="dropdown-value" data-temp-label>°C</span></button>
+                    <hr class="dropdown-divider">
+                    <a href="about.html" class="dropdown-item"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+                    <a href="contact.html" class="dropdown-item"><i class="fa-regular fa-comment"></i><span>Contact</span></a>
+                    <a href="privacy.html" class="dropdown-item"><i class="fa-solid fa-shield-halved"></i><span>Privacy policy</span></a>
+                    <a href="imprint.html" class="dropdown-item"><i class="fa-solid fa-scale-balanced"></i><span>Imprint</span></a>
+                    <a href="terms.html" class="dropdown-item"><i class="fa-regular fa-file-lines"></i><span>Terms of service</span></a>
+                    <hr class="dropdown-divider">
+                    <a href="#" class="dropdown-item accent" data-soon><i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="food-main">
+        <!--Step 1: choose a province / city and the number of days-->
+        <section class="food-setup" id="food-setup">
+            <!--Hero: copy on the left, slide-style photo slider on the right-->
+            <div class="hero" id="food-hero">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow"><i class="fa-solid fa-utensils"></i>Vietnam only</span>
+                    <h1>Eat your way through <span class="grad">Vietnam</span></h1>
+                    <p class="hero-sub">Pick a city, choose your days, and get a morning-to-midnight plan of famous eateries — then drag, swap and make it yours.</p>
+                    <div class="hero-cta">
+                        <a class="btn-primary" href="#plan-card"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Start planning</span></a>
+                        <a class="btn-ghost" href="#dishes"><i class="fa-solid fa-bowl-food"></i><span>See must-try dishes</span></a>
+                    </div>
+                    <ul class="hero-feats">
+                        <li class="f-sun"><i class="fa-solid fa-sun"></i>9 time slots, sunrise to midnight</li>
+                        <li class="f-sky"><i class="fa-solid fa-hand"></i>Drag & drop to rearrange</li>
+                        <li class="f-violet"><i class="fa-solid fa-wand-magic-sparkles"></i>Smart recommendations</li>
+                    </ul>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-slider" id="hero-slider" aria-roledescription="carousel">
+                        <div class="slides" id="hero-slides"></div>
+                        <div class="slide-progress" id="slide-progress"></div>
+                        <div class="slide-ui">
+                            <span class="slide-count" id="slide-count" data-no-i18n>01 / 01</span>
+                            <div class="slide-dots" id="slide-dots"></div>
+                            <div class="slide-arrows">
+                                <button type="button" id="slide-prev" aria-label="Previous photo"><i class="fa-solid fa-arrow-left"></i></button>
+                                <button type="button" id="slide-next" aria-label="Next photo"><i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-stickers" id="hero-stickers" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <!--Plan card: city tiles + days-->
+            <div class="setup-card" id="plan-card">
+                <div class="step-head"><span class="step-num">1</span><div><h3>Choose a province or city</h3><p class="step-sub">Tap a city — the number shows how many places we have there.</p></div></div>
+                <input id="province-filter" class="province-filter" type="search" placeholder="Search a province or city" autocomplete="off">
+                <div class="chip-grid" id="province-chips"></div>
+                <div class="step-head step-2"><span class="step-num">2</span><h3>How many days?</h3></div>
+                <div class="days-stepper">
+                    <button type="button" id="days-minus" aria-label="Fewer days"><i class="fa-solid fa-minus"></i></button>
+                    <span id="days-value">2 days</span>
+                    <button type="button" id="days-plus" aria-label="More days"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <p class="setup-message" id="setup-message" role="status"></p>
+                <button type="button" class="create-btn" id="create-tour-btn"><i class="fa-solid fa-utensils"></i><span>Create my food tour</span><i class="fa-solid fa-arrow-right create-arrow"></i></button>
+            </div>
+
+            <!--Must-try dishes: real photos in slide-style cards-->
+            <div class="dish-section" id="dishes">
+                <div class="section-head">
+                    <h2>Must-try dishes</h2>
+                    <p>Real flavours from across Vietnam — pick a city above to find where to eat them.</p>
+                </div>
+                <div class="dish-strip" id="dish-strip"></div>
+            </div>
+        </section>
+
+        <!--Step 2: the editable tour-->
+        <section class="food-board" id="food-board" hidden>
+            <div class="board-head" id="board-head"></div>
+            <div class="day-tabs" id="day-tabs"></div>
+            <div class="day-summary" id="day-summary"></div>
+            <div class="pending-bar" id="pending-bar" hidden></div>
+            <div class="food-map" id="food-map">
+                <div class="map-head">
+                    <span class="map-title"><i class="fa-solid fa-map-location-dot"></i><b id="map-label">Day route</b></span>
+                    <div class="map-actions">
+                        <button type="button" id="map-route-btn" class="map-link-btn" hidden>Show day route</button>
+                        <a id="map-open" class="map-link-btn" target="_blank" rel="noopener" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open in Google Maps</a>
+                    </div>
+                </div>
+                <iframe id="food-map-frame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+            </div>
+            <div class="board-grid">
+                <div class="timeline" id="timeline"></div>
+                <aside class="food-panel" id="food-panel"></aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="settings.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile-ui.js"></script>
+    <script src="config.js"></script>
+    <script src="foodplaces.js"></script>
+    <script src="foodslides.js"></script>
+    <script src="foodtour.js"></script>
+</body>
+</html>

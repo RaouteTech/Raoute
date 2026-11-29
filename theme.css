@@ -1,0 +1,145 @@
+/* =====================================================================================
+   theme.css — Raoute shared design system ("Food Tour" look on every page)
+   Loaded LAST on every page, so it only needs to override: font, logo, header pills,
+   button shapes/colours and the warm light palette. Delete the <link> to get the old look back.
+   ===================================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
+
+:root {
+    --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-logo: "Sora", "Plus Jakarta Sans", system-ui, sans-serif;
+    --f-orange: #ff7a1a; --f-coral: #ff4d6d; --f-sun: #ffc22e; --f-teal: #12b5a6; --f-indigo: #5b4bdb; --f-sky: #2f8cff;
+    --g-hot: linear-gradient(135deg, #ff8a1f 0%, #ff4d6d 100%);
+    --g-cool: linear-gradient(135deg, #5b4bdb 0%, #2f8cff 100%);
+    --g-fresh: linear-gradient(135deg, #12b5a6 0%, #2f8cff 100%);
+}
+
+/* ===== Palette: the light theme becomes the warm cream of the Food Tour page (dark theme is untouched) ===== */
+body.light-theme {
+    --text-color: #2a1f16;
+    --subheading-color: #7b6a5a;
+    --placeholder-color: #8a7867;
+    --primary-color: #fff9f1;
+    --secondary-color: #fff1e0;
+    --secondary-hover-color: #f6e2cb;
+    --scrollbar-color: #dccbb7;
+}
+
+/* ===== Font ===== style.css sets `* { font-family: Oswald }`, so every non-icon element is set explicitly.
+   Font Awesome icons (<i>) keep their own icon font. */
+body *:not(i) { font-family: var(--font-ui) !important; }
+
+/* ===== Logo: plain bold wordmark, ChatGPT-style (solid colour, no gradient, no dot/icon) ===== */
+.topnav-logo, .topnav-logo *:not(i), .brand, .brand *:not(i) {
+    font-family: "Inter", "Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif !important;
+}
+.topnav-logo, .brand {
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1;
+    background: none !important; background-clip: border-box; -webkit-background-clip: border-box;
+    color: var(--text-color) !important; -webkit-text-fill-color: var(--text-color) !important; text-decoration: none;
+}
+.topnav-logo { display: inline-flex; align-items: center; font-size: 1.6rem !important; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.4rem !important; }
+.topnav-logo span, .brand .dot { display: none !important; } /* removes the trailing "." */
+
+/* ===== Header ===== */
+.topnav {
+    justify-content: flex-start; gap: 28px; padding: 14px 40px;
+    background: color-mix(in srgb, var(--primary-color) 88%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 9%, transparent);
+}
+.topnav-links { margin-left: auto; flex: 0 1 auto; gap: 6px; }
+.topnav-links a { padding: 9px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--text-color); opacity: 0.85; transition: background 0.2s, color 0.2s, opacity 0.2s; }
+.topnav-links a:hover { opacity: 1; color: var(--text-color); background: color-mix(in srgb, var(--text-color) 9%, transparent); }
+.topnav-links a.active { opacity: 1; background: var(--g-hot); color: #fff; box-shadow: 0 6px 16px rgba(255, 77, 109, 0.35); }
+.settings-control { border: none; border-radius: 999px; background: var(--secondary-color); box-shadow: 0 3px 14px rgba(60, 40, 20, 0.12); padding: 0 8px; }
+.settings-cell { border: none; min-width: 0; padding: 0 14px; position: relative; font-weight: 700; }
+.settings-cell + .settings-cell::before { content: ""; position: absolute; left: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--subheading-color); opacity: 0.55; }
+.settings-cell:hover { background: none; color: var(--f-coral); }
+.new-itinerary-btn { border-radius: 999px; background: var(--g-cool); box-shadow: 0 8px 20px rgba(91, 75, 219, 0.35); font-weight: 700; transition: transform 0.2s, filter 0.2s; }
+.new-itinerary-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.account-avatar {
+    width: auto; display: inline-flex; align-items: center; gap: 9px; padding: 0 12px 0 7px; border-radius: 999px;
+    border: none; background: var(--secondary-color); color: var(--text-color); box-shadow: 0 3px 14px rgba(60, 40, 20, 0.12);
+}
+.account-avatar i { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; background: var(--g-hot); color: #fff; font-size: 0.85rem; }
+.account-avatar::after { content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 0.62rem; color: var(--subheading-color); }
+.account-dropdown-header .avatar-lg { background: var(--g-hot); }
+
+/* ===== Home page ===== */
+.app-header .heading { background: var(--g-hot); -webkit-background-clip: text; background-clip: text; font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.app-header .sub-heading { font-weight: 800; letter-spacing: -0.02em; }
+.suggestions .suggestions-item { border-radius: 24px; transition: transform 0.25s, box-shadow 0.25s; }
+.suggestions .suggestions-item:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(120, 70, 20, 0.18); }
+.suggestions .suggestions-item i { color: #fff; }
+.suggestions .suggestions-item:nth-child(4n+1) i { background: var(--g-hot); }
+.suggestions .suggestions-item:nth-child(4n+2) i { background: var(--g-fresh); }
+.suggestions .suggestions-item:nth-child(4n+3) i { background: var(--g-cool); }
+.suggestions .suggestions-item:nth-child(4n+4) i { background: linear-gradient(135deg, #ffc22e, #ff7a1a); }
+.recommended .recommended-items { transition: transform 0.3s, box-shadow 0.3s; }
+.recommended .recommended-items:hover { transform: translateY(-6px); box-shadow: 0 20px 36px rgba(120, 60, 10, 0.28); }
+.prompt-form #send-prompt-btn, .chat-panel #send-prompt-btn { background: var(--g-hot); color: #fff; box-shadow: 0 8px 18px rgba(255, 77, 109, 0.35); }
+.prompt-form .file-icon, .chat-panel .file-icon { color: var(--f-coral); }
+.finder-tab.active { background: var(--g-hot); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(255, 77, 109, 0.3); }
+.finder-pill.active { background: rgba(255, 77, 109, 0.13); border-color: var(--f-coral); color: var(--f-coral); }
+.scroll-top-btn:hover { background: var(--f-coral); color: #fff; }
+
+/* ===== Vietnam Food Tour banner: the photo is the background, text sits on a dark scrim so it stays readable ===== */
+.food-promo .food-promo-card {
+    position: relative; min-height: 310px; justify-content: flex-start; padding: 48px 56px; border-radius: 32px; overflow: hidden; color: #fff;
+    background:
+        linear-gradient(90deg, rgba(24, 10, 2, 0.86) 0%, rgba(24, 10, 2, 0.64) 42%, rgba(24, 10, 2, 0.14) 100%),
+        url("img/banhmi.jpg") var(--promo-pos, 50% 50%) / cover no-repeat,
+        linear-gradient(135deg, #ff8a1f, #ff4d6d);
+    box-shadow: 0 26px 56px rgba(120, 60, 10, 0.3);
+}
+.food-promo .food-promo-art { display: none !important; }
+.food-promo .food-promo-text { position: relative; z-index: 1; max-width: 560px; }
+.food-promo .food-promo-eyebrow { text-shadow: none; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: var(--f-coral); opacity: 1; }
+.food-promo .food-promo-text h2 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5); }
+.food-promo .food-promo-text p { opacity: 1; font-size: 1.05rem; line-height: 1.6; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
+.food-promo .food-promo-btn { background: var(--g-hot); color: #fff; box-shadow: 0 14px 30px rgba(255, 77, 109, 0.45); transition: transform 0.2s, filter 0.2s; }
+.food-promo .food-promo-btn:hover { background: var(--g-hot); filter: brightness(1.08); transform: translateY(-3px); }
+@media (max-width: 640px) { .food-promo .food-promo-card { padding: 34px 26px; min-height: 280px; } }
+
+/* ===== About ===== */
+.about-eyebrow { color: var(--f-coral); }
+.about-hero-text h1 .grad { background: var(--g-hot); -webkit-background-clip: text; background-clip: text; }
+.hero-blob { background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.3), transparent 45%), var(--g-hot); box-shadow: 0 30px 60px rgba(255, 77, 109, 0.3); }
+.debut-banner { background: #fff1e0; border-color: #ffd7b0; }
+.debut-banner i, .who-list i { color: var(--f-coral); }
+.about-card-icon { background: var(--g-hot); box-shadow: 0 8px 18px rgba(255, 77, 109, 0.28); }
+.about-card:nth-child(4n+2) .about-card-icon { background: var(--g-fresh); box-shadow: 0 8px 18px rgba(18, 181, 166, 0.28); }
+.about-card:nth-child(4n+3) .about-card-icon { background: var(--g-cool); box-shadow: 0 8px 18px rgba(91, 75, 219, 0.28); }
+.about-card:nth-child(4n+4) .about-card-icon { background: linear-gradient(135deg, #ffc22e, #ff7a1a); box-shadow: 0 8px 18px rgba(255, 150, 30, 0.3); }
+.about-cta { background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.18), transparent 45%), var(--g-hot); }
+.chat-with-me-btn { border-radius: 999px; background: var(--g-hot); color: #fff; box-shadow: 0 12px 26px rgba(255, 77, 109, 0.38); transition: transform 0.2s, filter 0.2s; }
+.chat-with-me-btn:hover { background: var(--g-hot); filter: brightness(1.08); transform: translateY(-2px); }
+.chat-with-me-btn.light { background: #fff; color: #d83a56; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18); }
+.chat-with-me-btn.light:hover { background: #fff; }
+
+/* ===== Planning ===== */
+.chats-container .bot-message .avatar { background: var(--g-hot); }
+.checklist-panel { background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.16), transparent 45%), linear-gradient(150deg, #ff8a1f 0%, #ff4d6d 62%, #e23a8a 100%); }
+.generate-card { border-radius: 24px; }
+.generate-btn { border-radius: 999px; background: var(--g-hot); color: #fff; font-weight: 800; box-shadow: 0 12px 26px rgba(255, 77, 109, 0.38); }
+.generate-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.07); background: var(--g-hot); }
+.generate-btn:disabled { background: #f1e6d9; color: #a39080; box-shadow: none; cursor: not-allowed; }
+
+/* ===== Itinerary ===== */
+.itin-hero { background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.18), transparent 45%), linear-gradient(150deg, #ff8a1f 0%, #ff4d6d 66%, #e23a8a 100%); border-radius: 28px; }
+body .book-btn:not([disabled]), body .select-hotel-btn { background: var(--g-hot); color: #fff; border-radius: 999px; box-shadow: 0 10px 22px rgba(255, 77, 109, 0.32); }
+body .book-btn:not([disabled]):hover, body .select-hotel-btn:hover { filter: brightness(1.07); }
+body .change-btn-outline, body .delete-btn-outline, body .show-more-btn, body .choose-room-btn { border-radius: 999px; }
+body .change-btn-outline { background: #fff1e0; border-color: transparent; color: #d86a00; font-weight: 700; }
+body .change-btn-outline:hover { background: #ffe3c4; }
+
+
+/* ===== Mobile fix: the account menu is a position:fixed bottom sheet (nav.css). A backdrop-filter on .topnav turns the navbar into the
+   containing block of every fixed child, so the sheet (and its dim backdrop) was pinned to the navbar and pushed off screen.
+   On phones the navbar gets a plain solid background instead, so the sheet is positioned against the screen again.
+   (!important because page CSS such as foodtour.css sets its own `.food-body .topnav { backdrop-filter }` with higher specificity.) ===== */
+@media (max-width: 760px) {
+    .topnav, body .topnav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--primary-color) !important; }
+}

@@ -1,0 +1,43 @@
+/* privacy.css — Privacy policy page (long-form reading layout) */
+body.priv-body { height: auto; min-height: 100vh; display: block; overflow-y: auto; }
+.priv-body .topnav { position: sticky; top: 0; z-index: 50; }
+.priv-main { max-width: 760px; margin: 0 auto; padding: 0 24px 100px; }
+.priv-hero { padding: 64px 0 34px; text-align: center; }
+.priv-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-color); margin: 0 0 16px; }
+.priv-hero p { max-width: 600px; margin: 0 auto; font-size: 1.02rem; line-height: 1.65; color: var(--subheading-color); }
+.priv-hero .priv-date { margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: var(--subheading-color); }
+.priv-main section { margin-top: 44px; }
+.priv-main h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--text-color); margin: 0 0 14px; }
+.priv-main h3 { font-size: 1.02rem; font-weight: 800; color: var(--text-color); margin: 22px 0 6px; }
+.priv-main p, .priv-main li { font-size: 0.98rem; line-height: 1.75; color: var(--text-color); }
+.priv-main p { margin: 0 0 14px; }
+.priv-main ul { margin: 0 0 14px; padding-left: 22px; }
+.priv-main li { margin-bottom: 8px; }
+.priv-main strong { font-weight: 800; }
+.priv-main a { color: #e23a5c; text-underline-offset: 3px; }
+.priv-main a:hover { color: #ff4d6d; }
+.priv-main a:focus-visible { outline: 3px solid #ff4d6d; outline-offset: 2px; border-radius: 4px; }
+.priv-note { padding: 16px 18px; border-radius: 18px; background: var(--secondary-color); font-size: 0.92rem; }
+.priv-back { display: inline-flex; align-items: center; gap: 8px; margin: 28px 0 0; font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+@media (max-width: 560px) { .priv-main { padding: 0 18px 80px; } .priv-hero { padding: 44px 0 24px; } }
+
+/* imprint: label and value on ruled rows */
+.imp-list { margin: 0 0 18px; border-top: 1.5px solid var(--text-color); }
+.imp-list div { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr); gap: 8px 24px; padding: 16px 2px; border-bottom: 1px solid var(--pg-line, rgba(90, 50, 10, 0.14)); }
+.imp-list dt { font-size: 0.84rem; font-weight: 800; color: var(--subheading-color); }
+.imp-list dd { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--text-color); }
+@media (max-width: 560px) { .imp-list div { grid-template-columns: 1fr; } }
+
+/* faq: questions on ruled rows, click to open */
+.faq-group { border-top: 1.5px solid var(--text-color); }
+.faq-q { border-bottom: 1px solid var(--pg-line, rgba(90, 50, 10, 0.14)); scroll-margin-top: 90px; }
+.faq-q summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 2px; list-style: none; font-size: 1.02rem; font-weight: 700; line-height: 1.45; color: var(--text-color); cursor: pointer; }
+.faq-q summary::-webkit-details-marker { display: none; }
+.faq-q summary::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; margin: -4px 6px 0 0; border: solid var(--subheading-color); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+.faq-q summary:hover { color: #e23a5c; }
+.faq-q summary:hover::after { border-color: #e23a5c; }
+.faq-q summary:focus-visible { outline: 3px solid #ff4d6d; outline-offset: 2px; border-radius: 4px; }
+.faq-q[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.priv-main .faq-q p { padding: 0 2px; }
+.priv-main .faq-q p:last-child { padding-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .faq-q summary::after { transition: none; } }

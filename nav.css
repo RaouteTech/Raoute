@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+:root { --brand-font: "Fredoka", "Poppins", sans-serif; }
+
+/* ===== Shared top navbar (index.html) ===== */
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 28px;
+    flex-shrink: 0;
+    background: var(--primary-color);
+    border-bottom: 1px solid var(--secondary-color);
+    position: relative;
+    z-index: 50;
+}
+.topnav-logo {
+    font-family: var(--brand-font);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    font-size: 1.4rem;
+    text-decoration: none;
+    background: linear-gradient(to right, #1d7efd, #8f6fff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    flex-shrink: 0;
+}
+.topnav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: 1;
+    justify-content: center;
+}
+.topnav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    opacity: 0.82;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+.topnav-links a:hover { opacity: 1; color: #1d7efd; }
+
+.topnav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+.new-itinerary-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #1d7efd, #8f6fff);
+    color: #fff;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 0.2s ease;
+}
+.new-itinerary-btn:hover { filter: brightness(1.08); }
+
+/* ===== Account avatar + dropdown (shared: index / planning / itinerary) ===== */
+.account-menu-wrapper { position: relative; flex-shrink: 0; }
+.account-avatar {
+    height: 38px;
+    width: 38px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #1d7efd, #8f6fff);
+    color: #fff;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 0.2s ease;
+}
+.account-avatar:hover { filter: brightness(1.1); }
+
+.account-dropdown-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,7,14,0.5);
+    z-index: 55;
+    display: none;
+}
+.account-dropdown-backdrop.open { display: block; }
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 290px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--primary-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    padding: 10px;
+    display: none;
+    z-index: 60;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-color) transparent;
+}
+.account-dropdown.open { display: block; }
+.account-dropdown .sheet-handle { display: none; }
+
+.account-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--secondary-color);
+}
+.account-dropdown-header .avatar-lg {
+    flex-shrink: 0;
+    height: 42px;
+    width: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, #1d7efd, #8f6fff);
+}
+.account-dropdown-header .who { min-width: 0; }
+.account-dropdown-header .who .name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.account-dropdown-header .who .sub {
+    font-size: 0.76rem;
+    color: var(--subheading-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 8px;
+    border-radius: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 0.87rem;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+}
+.dropdown-item:hover { background: var(--secondary-color); }
+.dropdown-item i { width: 16px; text-align: center; color: var(--subheading-color); font-size: 0.9rem; }
+.dropdown-item .soon {
+    margin-left: auto;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--secondary-color);
+    color: var(--subheading-color);
+}
+.dropdown-item.accent { color: #1d7efd; }
+.dropdown-item.accent i { color: #1d7efd; }
+.dropdown-divider {
+    height: 1px;
+    border: none;
+    background: var(--secondary-color);
+    margin: 8px 4px;
+}
+
+/* ===== Mobile: collapse nav links + New Itinerary into just the avatar ===== */
+@media (max-width: 760px) {
+    .topnav { padding: 12px 16px; }
+    .topnav-links, .new-itinerary-btn { display: none; }
+
+    /* Same principle on the planning/itinerary headers: only the avatar stays visible */
+    .chat-panel-header-actions #theme-toggle-btn,
+    .itin-header-actions #theme-toggle-btn,
+    .itin-header-actions .ghost-btn {
+        display: none;
+    }
+
+    /* Dropdown becomes a bottom sheet, like the mobile account menu */
+    .account-dropdown {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 82vh;
+        border-radius: 20px 20px 0 0;
+        padding: 10px 16px 26px;
+    }
+    .account-dropdown .sheet-handle {
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--secondary-hover-color);
+        margin: 6px auto 14px;
+    }
+}
