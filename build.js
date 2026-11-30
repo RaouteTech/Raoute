@@ -52,6 +52,38 @@ lines.push(`window.PEXELS_API_KEY = "server";
 })();`);
 fs.writeFileSync(path.join(OUT, "config.js"), lines.join("\n") + "\n");
 
+/* ---------- search engines: sitemap.xml, robots.txt and tags added to the pages in dist/ (your own files are not changed) ---------- */
+const SITE = (env("SITE_URL") || "https://raoute.vercel.app").replace(/\/+$/, "");
+const PUBLIC_PAGES = ["index", "planning", "foodtour", "about", "contact", "faq", "privacy", "imprint", "terms"];
+const PRIVATE_PAGES = ["account", "usersettings", "itinerary", "saved", "404"];     // kept out of search results
+const hasImage = fs.existsSync(path.join(OUT, "img", "og-image.png"));
+const attr = (v) => v.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const addToHead = (page, make) => {
+    const file = path.join(OUT, `${page}.html`);
+    if (!fs.existsSync(file)) return false;
+    const html = fs.readFileSync(file, "utf8");
+    const tags = make(html).filter(Boolean);
+    if (tags.length && /<\/head>/i.test(html)) fs.writeFileSync(file, html.replace(/<\/head>/i, (end) => `    ${tags.join("\n    ")}\n${end}`));
+    return true;
+};
+const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}.html`);
+const listed = PUBLIC_PAGES.filter((p) => addToHead(p, (html) => {
+    const title = ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "Raoute").trim();
+    const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || "";
+    const og = [["og:type", "website"], ["og:site_name", "Raoute"], ["og:title", title], ["og:description", desc], ["og:url", urlOf(p)]];
+    if (hasImage) og.push(["og:image", `${SITE}/img/og-image.png`], ["og:image:width", "1200"], ["og:image:height", "630"]);
+    return [
+        !/rel=["']canonical["']/i.test(html) && `<link rel="canonical" href="${urlOf(p)}">`,
+        ...(/property=["']og:/i.test(html) ? [] : og.filter(([, v]) => v).map(([k, v]) => `<meta property="${k}" content="${attr(v)}">`)),
+        hasImage && '<meta name="twitter:card" content="summary_large_image">',
+        p === "index" && !/application\/ld\+json/i.test(html) && `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Raoute", url: `${SITE}/` })}</script>`
+    ];
+}));
+PRIVATE_PAGES.forEach((p) => addToHead(p, (html) => [!/name=["']robots["']/i.test(html) && '<meta name="robots" content="noindex">']));
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${urlOf(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`[build] search files for ${SITE}: ${listed.length} pages in sitemap.xml${hasImage ? "" : " (no img/og-image.png, so links are shared without a picture)"}`);
+
 const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
 console.log(`[build] dist/ ready with ${count(OUT)} files.`);
 if (missing.length) console.log(`[build] not set (those features are off until you add them): ${missing.join(", ")}`);
