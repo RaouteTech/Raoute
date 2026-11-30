@@ -53,7 +53,7 @@ lines.push(`window.PEXELS_API_KEY = "server";
 fs.writeFileSync(path.join(OUT, "config.js"), lines.join("\n") + "\n");
 
 /* ---------- search engines: sitemap.xml, robots.txt and tags added to the pages in dist/ (your own files are not changed) ---------- */
-const SITE = (env("SITE_URL") || "https://raoute.vercel.app").replace(/\/+$/, "");
+const SITE = (env("SITE_URL") || "https://raoute-ai-travel-planner.vercel.app").replace(/\/+$/, "");
 const PUBLIC_PAGES = ["index", "planning", "foodtour", "about", "contact", "faq", "privacy", "imprint", "terms"];
 const PRIVATE_PAGES = ["account", "usersettings", "itinerary", "saved", "404"];     // kept out of search results
 const hasImage = fs.existsSync(path.join(OUT, "img", "og-image.png"));
@@ -67,6 +67,25 @@ const addToHead = (page, make) => {
     return true;
 };
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}.html`);
+//Titles, descriptions and headings used in search results. Edit the text here; set a value to "" to keep what the page already has.
+const SEO_TEXT = {
+    index: {
+        title: "Raoute — AI Travel Planner & Vietnam Food Tour",
+        description: "Raoute is an AI travel planner for personalized day-by-day trips in the US and Vietnam, with a Vietnam food tour from breakfast to late night."
+    },
+    about: { description: "About Raoute, an AI travel companion for planning trips across the US and Vietnam, including a Vietnam food tour." },
+    planning: { heading: "Plan your trip with the Raoute AI travel planner" }
+};
+for (const [page, text] of Object.entries(SEO_TEXT)) {
+    const file = path.join(OUT, `${page}.html`);
+    if (!fs.existsSync(file)) continue;
+    let html = fs.readFileSync(file, "utf8");
+    if (text.title) html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${text.title.replace(/&/g, "&amp;")}</title>`);
+    if (text.description) html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/i, (m, a, b) => a + attr(text.description) + b);
+    //A heading for search engines and screen readers, only when the page has none. It takes no space on screen.
+    if (text.heading && !/<h1[\s>]/i.test(html)) html = html.replace(/<body[^>]*>/i, (body) => `${body}\n    <h1 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${text.heading}</h1>`);
+    fs.writeFileSync(file, html);
+}
 const listed = PUBLIC_PAGES.filter((p) => addToHead(p, (html) => {
     const title = ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "Raoute").trim();
     const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || "";
